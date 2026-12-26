@@ -1,0 +1,68 @@
+
+BATIK HERITAGE ARCHIVE
+VIDEO COLLECTION
+=============================================
+
+COLLECTION TYPE: Audiovisual Resources
+FORMAT: Online Video
+STATUS: Metadata Recorded - URL Verification Pending
+
+
+BHA-V001
+---------------------------------------------
+Title: Making of Malaysian Batik
+Creator: To be verified
+Format: Online Video
+Country: Malaysia
+Source Platform: YouTube
+URL: Pending verification
+Description: An audiovisual resource documenting the process and traditional techniques involved in Malaysian batik making.
+
+
+BHA-V002
+---------------------------------------------
+Title: Indonesian Batik
+Creator: To be verified
+Format: Online Video
+Country: Indonesia
+Source Platform: YouTube
+URL: Pending verification
+Description: An audiovisual resource exploring traditional Indonesian batik practices and cultural heritage.
+
+
+BHA-V003
+---------------------------------------------
+Title: Indonesian Batik - UNESCO
+Creator: UNESCO
+Format: Online Video
+Country: Indonesia
+Source Platform: UNESCO
+URL: Pending verification
+Description: An audiovisual reference introducing Indonesian batik and its intangible cultural heritage.
+
+
+BHA-V004
+---------------------------------------------
+Title: Indonesian Batik Passed on at School
+Creator: UNESCO
+Format: Online Video
+Country: Indonesia
+Source Platform: UNESCO
+URL: Pending verification
+Description: A video resource documenting the transmission of batik knowledge and skills through education.
+
+
+BHA-V005
+---------------------------------------------
+Title: Malaysian Batik Class Experience
+Creator: To be verified
+Format: Online Video
+Country: Malaysia
+Source Platform: To be verified
+URL: Pending verification
+Description: An audiovisual resource showing a learning experience involving Malaysian batik techniques.
+
+
+=============================================
+END OF VIDEO COLLECTION
+=============================================
