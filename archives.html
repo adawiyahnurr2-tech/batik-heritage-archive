@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Archives | Batik Heritage Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{font-size:17px;line-height:1.8}
+.page-hero-content h1{font-size:clamp(42px,5vw,64px)}
+.page-intro-content h2,.section-heading h2{font-size:clamp(30px,3.5vw,42px)}
+.page-intro-content>p:not(.section-label),.section-heading>p:not(.section-label){font-size:17px}
+.archive-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-top:35px}
+.archive-category-card{display:block;text-decoration:none;color:inherit;border-radius:12px;overflow:hidden;transition:.3s}
+.archive-category-card:hover{transform:translateY(-6px)}
+.archive-category-card img{width:100%;height:230px;object-fit:cover;display:block}
+.archive-category-content{padding:23px}
+.archive-category-content h3{font-size:24px}
+.archive-category-content p{font-size:16px}
+.archive-category-card:focus-visible{outline:3px solid var(--terracotta);outline-offset:5px}
+@media(max-width:800px){.archive-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.archive-category-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+<a href="index.html" class="logo"><span class="logo-mark">B</span><span>BATIK <small>HERITAGE ARCHIVE</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="mainNav">
+<a href="index.html">Home</a><a href="collections.html">Collections</a><a href="archives.html" class="active">Archives</a><a href="admin.html">Admin</a>
+</nav>
+</header>
+
+<section class="page-hero" style="background-image:linear-gradient(90deg,rgba(24,42,37,.94),rgba(24,42,37,.55)),url('images/batik-terengganu.jpg')">
+<div class="page-hero-content">
+<p class="section-label">DIGITAL PRESERVATION</p>
+<h1>Digital Archives</h1>
+<p>Explore digital resources documenting the art, history and heritage of traditional batik.</p>
+</div>
+</section>
+
+<section class="page-intro">
+<div class="page-intro-content">
+<p class="section-label">OUR ARCHIVE RESOURCES</p>
+<h2>Explore the Batik Digital Archive</h2>
+<p>Our digital archive brings together different types of resources to support the discovery and preservation of batik heritage. Browse photographs, documents and audiovisual materials through the categories below.</p>
+</div>
+</section>
+
+<section class="collections-section">
+<div class="section-heading">
+<p class="section-label">BROWSE ARCHIVE MATERIALS</p>
+<h2>Archive Categories</h2>
+<p>Select a category to explore its available digital records.</p>
+</div>
+
+<div class="archive-category-grid">
+
+<a href="image-archive.html" class="archive-category-card">
+<img src="images/batik-mega-mendung.jpg" alt="Batik image archive">
+<div class="archive-category-content">
+<p class="section-label">CATEGORY 01</p>
+<h3>Image Archive</h3>
+<p>Browse photographs and visual materials related to batik patterns, artisans, tools and textile heritage.</p>
+<span class="text-link">VIEW IMAGE ARCHIVE →</span>
+</div>
+</a>
+
+<a href="document-archive.html" class="archive-category-card">
+<img src="images/batik-terengganu.jpg" alt="Batik document archive">
+<div class="archive-category-content">
+<p class="section-label">CATEGORY 02</p>
+<h3>Document Archive</h3>
+<p>Explore written resources, research documents and publications related to traditional batik.</p>
+<span class="text-link">VIEW DOCUMENT ARCHIVE →</span>
+</div>
+</a>
+
+<a href="video-archive.html" class="archive-category-card">
+<img src="images/batik-artisan-wax.jpg" alt="Batik video archive">
+<div class="archive-category-content">
+<p class="section-label">CATEGORY 03</p>
+<h3>Video Archive</h3>
+<p>Discover audiovisual resources documenting batik production, craftsmanship and cultural practices.</p>
+<span class="text-link">VIEW VIDEO ARCHIVE →</span>
+</div>
+</a>
+
+</div>
+</section>
+
+<section class="closing-section">
+<p class="section-label">PRESERVE KNOWLEDGE</p>
+<h2>Every Record Helps Preserve Batik Heritage</h2>
+<p>Explore our collections to learn more about batik patterns, tools, techniques and textile traditions.</p>
+<a href="collections.html" class="btn-primary">EXPLORE COLLECTIONS</a>
+</section>
+
+<footer class="footer">
+<div class="footer-main">
+<div class="footer-brand"><a href="index.html" class="logo"><span class="logo-mark">B</span><span>BATIK <small>HERITAGE ARCHIVE</small></span></a><p>A digital platform dedicated to documenting, preserving and showcasing traditional batik heritage.</p></div>
+<div class="footer-links"><h4>Explore</h4><a href="index.html">Home</a><a href="collections.html">Collections</a><a href="archives.html">Archives</a></div>
+<div class="footer-links"><h4>Collections</h4><a href="patterns-motifs.html">Patterns & Motifs</a><a href="tools-techniques.html">Tools & Techniques</a><a href="textile-heritage.html">Textile Heritage</a></div>
+<div class="footer-links"><h4>Management</h4><a href="admin.html">Admin Dashboard</a></div>
+</div>
+<div class="footer-bottom"><span>© <span id="year"></span> Batik Heritage Archive. All rights reserved.</span><a href="index.html">Back to Home ↑</a></div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
+if(toggle&&nav){toggle.addEventListener("click",()=>{const opened=nav.classList.toggle("active");toggle.classList.toggle("open",opened);toggle.setAttribute("aria-expanded",opened)});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("active");toggle.classList.remove("open");toggle.setAttribute("aria-expanded","false")}))}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

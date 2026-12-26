@@ -1,0 +1,397 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Archive | Batik Heritage Archive</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* IMAGE POPUP - INDEPENDENT PAGE STYLING */
+
+        #imagePopup {
+            display: none !important;
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 99999 !important;
+            width: 100% !important;
+            height: 100% !important;
+            padding: 40px 20px !important;
+            background: rgba(12, 20, 17, 0.94) !important;
+            justify-content: center !important;
+            align-items: center !important;
+            flex-direction: column !important;
+            overflow-y: auto !important;
+        }
+
+        #imagePopup.active {
+            display: flex !important;
+        }
+
+        #popupImage {
+            display: block !important;
+            max-width: 90% !important;
+            max-height: 78vh !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain !important;
+            border-radius: 10px !important;
+            box-shadow: 0 10px 40px rgba(0,0,0,.4) !important;
+        }
+
+        #popupTitle {
+            color: #F8F5EE !important;
+            font-family: 'Playfair Display', serif !important;
+            font-size: 25px !important;
+            margin-top: 18px !important;
+            text-align: center !important;
+        }
+
+        #imagePopup .popup-close {
+            position: fixed !important;
+            top: 20px !important;
+            right: 30px !important;
+            z-index: 100000 !important;
+            width: 45px !important;
+            height: 45px !important;
+            border: 0 !important;
+            border-radius: 50% !important;
+            background: #A64B36 !important;
+            color: white !important;
+            font-size: 32px !important;
+            line-height: 1 !important;
+            cursor: pointer !important;
+        }
+
+        #imagePopup .popup-close:hover {
+            background: #C66B50 !important;
+        }
+
+        .archive-record > img {
+            cursor: zoom-in;
+        }
+
+        .record-info button {
+            cursor: pointer;
+        }
+
+        @media(max-width:600px) {
+            #popupImage {
+                max-width: 96% !important;
+                max-height: 70vh !important;
+            }
+
+            #popupTitle {
+                font-size: 20px !important;
+            }
+
+            #imagePopup .popup-close {
+                top: 12px !important;
+                right: 12px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-mark">B</span>
+        <span>BATIK <small>HERITAGE ARCHIVE</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="archives.html" class="active">Archives</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<section class="page-hero"
+    style="background-image:linear-gradient(90deg,rgba(24,42,37,.94),rgba(24,42,37,.55)),url('images/malaysian-batik.jpg');">
+
+    <div class="page-hero-content">
+        <p class="section-label">DIGITAL ARCHIVE 01</p>
+        <h1>Image Archive</h1>
+        <p>A visual collection documenting traditional batik art, textile patterns and craftsmanship.</p>
+    </div>
+</section>
+
+<section class="page-intro">
+    <div class="page-intro-content">
+        <p class="section-label">VISUAL COLLECTION</p>
+        <h2>Explore Batik Through Images</h2>
+        <p>
+            This collection preserves visual materials related to traditional
+            batik, including textile patterns, tools, production processes
+            and cultural heritage from Malaysia and Indonesia.
+        </p>
+    </div>
+</section>
+
+<section class="archive-browser">
+
+    <div class="archive-toolbar">
+        <input type="text" id="imageSearch" class="archive-search"
+            placeholder="Search images by title or keyword..."
+            aria-label="Search images">
+
+        <select id="imageCountry" class="archive-search"
+            aria-label="Filter by country">
+            <option value="all">All Countries</option>
+            <option value="malaysia">Malaysia</option>
+            <option value="indonesia">Indonesia</option>
+        </select>
+    </div>
+
+    <div class="archive-result-heading">
+        <h2>Image Collection</h2>
+        <p id="imageCount">6 items available</p>
+    </div>
+
+    <div class="archive-record-grid" id="imageGrid">
+
+        <article class="archive-record" data-country="malaysia" data-title="Malaysian Batik">
+            <img src="images/malaysian-batik.jpg" alt="Malaysian batik">
+            <div class="record-info">
+                <span>IMAGE · MALAYSIA</span>
+                <h3>Malaysian Batik</h3>
+                <p>A visual representation of traditional Malaysian batik patterns.</p>
+                <button type="button" class="view-image"
+                    data-src="images/malaysian-batik.jpg" data-title="Malaysian Batik">
+                    View Image ↗
+                </button>
+                <small>Archive ID: BHA-I001</small>
+            </div>
+        </article>
+
+        <article class="archive-record" data-country="indonesia" data-title="Mega Mendung Motif">
+            <img src="images/batik-mega-mendung.jpg" alt="Mega Mendung motif">
+            <div class="record-info">
+                <span>IMAGE · INDONESIA</span>
+                <h3>Mega Mendung Motif</h3>
+                <p>A traditional cloud-inspired motif from Cirebon, Indonesia.</p>
+                <button type="button" class="view-image"
+                    data-src="images/batik-mega-mendung.jpg" data-title="Mega Mendung Motif">
+                    View Image ↗
+                </button>
+                <small>Archive ID: BHA-I002</small>
+            </div>
+        </article>
+
+        <article class="archive-record" data-country="malaysia" data-title="Batik Terengganu">
+            <img src="images/batik-terengganu.jpg" alt="Terengganu batik">
+            <div class="record-info">
+                <span>IMAGE · MALAYSIA</span>
+                <h3>Batik Terengganu</h3>
+                <p>Traditional batik designs associated with Terengganu.</p>
+                <button type="button" class="view-image"
+                    data-src="images/batik-terengganu.jpg" data-title="Batik Terengganu">
+                    View Image ↗
+                </button>
+                <small>Archive ID: BHA-I003</small>
+            </div>
+        </article>
+
+        <article class="archive-record" data-country="indonesia" data-title="Batik Trusmi">
+            <img src="images/batik-trusmi.jpg" alt="Batik Trusmi">
+            <div class="record-info">
+                <span>IMAGE · INDONESIA</span>
+                <h3>Batik Trusmi</h3>
+                <p>Visual documentation of batik from the Trusmi region.</p>
+                <button type="button" class="view-image"
+                    data-src="images/batik-trusmi.jpg" data-title="Batik Trusmi">
+                    View Image ↗
+                </button>
+                <small>Archive ID: BHA-I004</small>
+            </div>
+        </article>
+
+        <article class="archive-record" data-country="malaysia" data-title="Batik Artisan">
+            <img src="images/batik-artisan-drawing.jpg" alt="Batik artisan drawing">
+            <div class="record-info">
+                <span>IMAGE · MALAYSIA</span>
+                <h3>Batik Artisan</h3>
+                <p>An artisan demonstrating the traditional batik drawing process.</p>
+                <button type="button" class="view-image"
+                    data-src="images/batik-artisan-drawing.jpg" data-title="Batik Artisan">
+                    View Image ↗
+                </button>
+                <small>Archive ID: BHA-I005</small>
+            </div>
+        </article>
+
+        <article class="archive-record" data-country="malaysia" data-title="Traditional Canting">
+            <img src="images/alat-canting.jpg" alt="Traditional canting tool">
+            <div class="record-info">
+                <span>IMAGE · MALAYSIA</span>
+                <h3>Traditional Canting</h3>
+                <p>A traditional tool used to apply wax when producing batik.</p>
+                <button type="button" class="view-image"
+                    data-src="images/alat-canting.jpg" data-title="Traditional Canting">
+                    View Image ↗
+                </button>
+                <small>Archive ID: BHA-I006</small>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="no-results" id="imageNoResults" style="display:none;">
+        No images found. Try another keyword or country.
+    </p>
+
+    <div class="collection-back">
+        <a href="archives.html" class="text-link">← BACK TO ARCHIVES</a>
+    </div>
+
+</section>
+
+<!-- IMAGE POPUP -->
+<div id="imagePopup" role="dialog" aria-modal="true"
+    aria-label="Image preview">
+
+    <button class="popup-close" type="button"
+        id="popupClose" aria-label="Close image preview">×</button>
+
+    <img id="popupImage" src="" alt="">
+    <h3 id="popupTitle"></h3>
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> Batik Heritage Archive. All rights reserved.</span>
+        <a href="admin.html">Admin Dashboard</a>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // MOBILE NAVIGATION
+    const toggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("mainNav");
+
+    if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+            const opened = nav.classList.toggle("active");
+            toggle.classList.toggle("open", opened);
+            toggle.setAttribute("aria-expanded", opened);
+        });
+
+        nav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                nav.classList.remove("active");
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
+    // SEARCH AND COUNTRY FILTER
+    const search = document.getElementById("imageSearch");
+    const country = document.getElementById("imageCountry");
+    const records = document.querySelectorAll("#imageGrid .archive-record");
+
+    function filterImages() {
+        let count = 0;
+        const keyword = search.value.toLowerCase().trim();
+
+        records.forEach(function (record) {
+            const title = record.dataset.title.toLowerCase();
+            const selectedCountry = record.dataset.country;
+
+            const matchesSearch = title.includes(keyword);
+            const matchesCountry =
+                country.value === "all" ||
+                country.value === selectedCountry;
+
+            const show = matchesSearch && matchesCountry;
+
+            record.style.display = show ? "" : "none";
+
+            if (show) count++;
+        });
+
+        document.getElementById("imageCount").textContent =
+            count + (count === 1 ? " item found" : " items found");
+
+        document.getElementById("imageNoResults").style.display =
+            count === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", filterImages);
+    country.addEventListener("change", filterImages);
+
+    // IMAGE POPUP
+    const popup = document.getElementById("imagePopup");
+    const popupImage = document.getElementById("popupImage");
+    const popupTitle = document.getElementById("popupTitle");
+    const closeButton = document.getElementById("popupClose");
+
+    function openImage(src, title) {
+        popupImage.src = src;
+        popupImage.alt = title;
+        popupTitle.textContent = title;
+
+        popup.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeImage() {
+        popup.classList.remove("active");
+        popupImage.src = "";
+        document.body.style.overflow = "";
+    }
+
+    // VIEW IMAGE BUTTONS
+    document.querySelectorAll(".view-image").forEach(function (button) {
+        button.addEventListener("click", function () {
+            openImage(this.dataset.src, this.dataset.title);
+        });
+    });
+
+    // CLICK IMAGE DIRECTLY
+    document.querySelectorAll("#imageGrid .archive-record > img").forEach(function (img) {
+        img.addEventListener("click", function () {
+            openImage(this.src, this.alt);
+        });
+    });
+
+    // CLOSE BUTTON
+    closeButton.addEventListener("click", closeImage);
+
+    // CLICK OUTSIDE IMAGE
+    popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+            closeImage();
+        }
+    });
+
+    // ESCAPE KEY
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && popup.classList.contains("active")) {
+            closeImage();
+        }
+    });
+
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>

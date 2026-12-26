@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Archive | Batik Heritage Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-mark">B</span>
+        <span>BATIK <small>HERITAGE ARCHIVE</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+    <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="archives.html" class="active">Archives</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<section class="page-hero" style="background-image:linear-gradient(90deg,rgba(24,42,37,.94),rgba(24,42,37,.55)),url('images/batik-artisan-drawing.jpg');">
+    <div class="page-hero-content">
+        <p class="section-label">DIGITAL ARCHIVE 02</p>
+        <h1>Document Archive</h1>
+        <p>Explore publications, research and historical documents about batik.</p>
+    </div>
+</section>
+
+<section class="page-intro">
+    <div class="page-intro-content">
+        <p class="section-label">WRITTEN COLLECTION</p>
+        <h2>Preserving Written Knowledge</h2>
+        <p>
+            The document archive provides access to written materials
+            related to batik heritage, traditional textile practices,
+            research and cultural preservation in Malaysia and Indonesia.
+        </p>
+    </div>
+</section>
+
+<section class="archive-browser">
+    <div class="archive-toolbar">
+        <input type="text" id="documentSearch" class="archive-search"
+            placeholder="Search documents by title or keyword..."
+            aria-label="Search documents">
+
+        <select id="documentCategory" class="archive-search" aria-label="Filter document category">
+            <option value="all">All Categories</option>
+            <option value="heritage">Heritage</option>
+            <option value="research">Research</option>
+            <option value="textile">Textile</option>
+        </select>
+    </div>
+
+    <div class="archive-result-heading">
+        <h2>Document Collection</h2>
+        <p id="documentCount">5 documents available</p>
+    </div>
+
+    <div class="archive-record-grid" id="documentGrid">
+
+        <article class="archive-record document-record"
+            data-category="heritage"
+            data-title="Seni Tradisional Batik Kelantan">
+            <div class="record-info">
+                <span>PDF DOCUMENT · MALAYSIA</span>
+                <h3>Seni Tradisional Batik Kelantan</h3>
+                <p>Document relating to traditional batik art and heritage in Kelantan.</p>
+                <a class="btn-primary" href="documents/seni-tradisional-batik-kelantan.pdf" target="_blank" rel="noopener">Open Document ↗</a>
+                <small>Archive ID: BHA-D001</small>
+            </div>
+        </article>
+
+        <article class="archive-record document-record"
+            data-category="research"
+            data-title="Teknologi Pemprosesan Batik Kelantan">
+            <div class="record-info">
+                <span>PDF DOCUMENT · MALAYSIA</span>
+                <h3>Teknologi Pemprosesan Batik Kelantan</h3>
+                <p>Written material about batik processing technology in Kelantan.</p>
+                <a class="btn-primary" href="documents/teknologi-pemprosesan-batik-kelantan.pdf" target="_blank" rel="noopener">Open Document ↗</a>
+                <small>Archive ID: BHA-D002</small>
+            </div>
+        </article>
+
+        <article class="archive-record document-record"
+            data-category="textile"
+            data-title="Traditional Batik Sarung Kelantan">
+            <div class="record-info">
+                <span>PDF DOCUMENT · MALAYSIA</span>
+                <h3>Traditional Batik Sarung Kelantan</h3>
+                <p>Document focusing on the traditional batik sarung textile.</p>
+                <a class="btn-primary" href="documents/traditional-batik-sarung-kelantan.pdf" target="_blank" rel="noopener">Open Document ↗</a>
+                <small>Archive ID: BHA-D003</small>
+            </div>
+        </article>
+
+        <article class="archive-record document-record"
+            data-category="heritage"
+            data-title="UNESCO Indonesian Batik Decision">
+            <div class="record-info">
+                <span>PDF DOCUMENT · INDONESIA</span>
+                <h3>UNESCO Indonesian Batik Decision</h3>
+                <p>Document relating to the recognition of Indonesian batik heritage.</p>
+                <a class="btn-primary" href="documents/unesco-indonesian-batik-decision.pdf" target="_blank" rel="noopener">Open Document ↗</a>
+                <small>Archive ID: BHA-D004</small>
+            </div>
+        </article>
+
+        <article class="archive-record document-record"
+            data-category="heritage"
+            data-title="Indonesian Batik Community Agreement">
+            <div class="record-info">
+                <span>PDF DOCUMENT · INDONESIA</span>
+                <h3>Indonesian Batik Community Agreement</h3>
+                <p>Document concerning community involvement in Indonesian batik heritage.</p>
+                <a class="btn-primary" href="documents/indonesian-batik-community-agreement.pdf" target="_blank" rel="noopener">Open Document ↗</a>
+                <small>Archive ID: BHA-D005</small>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="no-results" id="documentNoResults" style="display:none;">
+        No documents found. Try another keyword or category.
+    </p>
+
+    <div class="collection-back">
+        <a href="archives.html" class="text-link">← BACK TO ARCHIVES</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> Batik Heritage Archive. All rights reserved.</span>
+        <a href="admin.html">Admin Dashboard</a>
+    </div>
+</footer>
+
+<script>
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("mainNav");
+
+toggle.addEventListener("click", () => {
+    const opened = nav.classList.toggle("active");
+    toggle.classList.toggle("open", opened);
+    toggle.setAttribute("aria-expanded", opened);
+});
+
+nav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        nav.classList.remove("active");
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+const search = document.getElementById("documentSearch");
+const category = document.getElementById("documentCategory");
+const records = document.querySelectorAll(".document-record");
+
+function filterDocuments() {
+    let count = 0;
+    const keyword = search.value.toLowerCase().trim();
+
+    records.forEach(record => {
+        const title = record.dataset.title.toLowerCase();
+        const selectedCategory = record.dataset.category;
+
+        const matchesSearch = title.includes(keyword);
+        const matchesCategory =
+            category.value === "all" ||
+            category.value === selectedCategory;
+
+        const show = matchesSearch && matchesCategory;
+
+        record.style.display = show ? "" : "none";
+        if (show) count++;
+    });
+
+    document.getElementById("documentCount").textContent =
+        count + (count === 1 ? " document found" : " documents found");
+
+    document.getElementById("documentNoResults").style.display =
+        count === 0 ? "block" : "none";
+}
+
+search.addEventListener("input", filterDocuments);
+category.addEventListener("change", filterDocuments);
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

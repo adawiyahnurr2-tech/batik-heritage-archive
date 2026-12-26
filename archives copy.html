@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archives | Batik Heritage Archive</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-mark">B</span>
+        <span>BATIK <small>HERITAGE ARCHIVE</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="archives.html" class="active">Archives</a>
+    </nav>
+</header>
+
+<section class="page-hero" style="background-image:linear-gradient(90deg,rgba(24,42,37,.94),rgba(24,42,37,.55)),url('images/batik-artisan-wax.jpg');">
+    <div>
+        <p class="eyebrow">DIGITAL REPOSITORY</p>
+        <h1>Explore Archive</h1>
+        <p>Discover visual, documentary and audiovisual records of traditional batik heritage.</p>
+    </div>
+</section>
+
+<section class="page-intro">
+    <p class="section-tag">ACCESS THE ARCHIVES</p>
+    <h2>Explore Our Digital Resources</h2>
+    <p>
+        The archive provides access to different forms of digital
+        resources that support the documentation, study and
+        preservation of batik heritage.
+    </p>
+</section>
+
+<section class="collection-detail">
+    <div class="detail-grid">
+
+        <a href="image-archive.html" class="detail-card">
+            <img src="images/malaysian-batik.jpg" alt="Batik image archive">
+            <div class="detail-card-content">
+                <p>ARCHIVE 01 · VISUAL RECORDS</p>
+                <h3>Image Archive</h3>
+                <p>
+                    Browse photographs and visual documentation
+                    featuring batik patterns, artisans, textiles
+                    and traditional production activities.
+                </p>
+            </div>
+        </a>
+
+        <a href="document-archive.html" class="detail-card">
+            <img src="images/batik-artisan-drawing.jpg" alt="Batik document archive">
+            <div class="detail-card-content">
+                <p>ARCHIVE 02 · WRITTEN RECORDS</p>
+                <h3>Document Archive</h3>
+                <p>
+                    Access research papers, publications and
+                    historical documents related to batik
+                    traditions and cultural heritage.
+                </p>
+            </div>
+        </a>
+
+        <a href="video-archive.html" class="detail-card">
+            <img src="images/making-batik-indonesia.jpg" alt="Batik video archive">
+            <div class="detail-card-content">
+                <p>ARCHIVE 03 · AUDIOVISUAL RECORDS</p>
+                <h3>Video Archive</h3>
+                <p>
+                    Explore audiovisual materials documenting
+                    batik-making processes, traditional practices
+                    and cultural activities.
+                </p>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<section class="collection-back">
+    <a href="index.html" class="text-link">← BACK TO HOME</a>
+    <a href="collections.html" class="text-link">VIEW COLLECTIONS →</a>
+</section>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>© <span id="year"></span> Batik Heritage Archive.</span>
+        <a href="index.html">Back to Home ↑</a>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+const toggle = document.getElementById("menuToggle");
+const nav = document.getElementById("mainNav");
+
+if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+        const opened = nav.classList.toggle("active");
+        toggle.classList.toggle("open", opened);
+        toggle.setAttribute("aria-expanded", opened);
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            nav.classList.remove("active");
+            toggle.classList.remove("open");
+            toggle.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

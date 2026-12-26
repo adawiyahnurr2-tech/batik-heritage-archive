@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Archive | Batik Heritage Archive</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .video-archive-section {
+            padding: 60px 7%;
+        }
+
+        .video-record-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+        }
+
+        .video-record {
+            overflow: hidden;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 5px 22px rgba(0,0,0,.09);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .video-record:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.13);
+        }
+
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #182A25;
+        }
+
+        .video-frame iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-record-info {
+            padding: 24px;
+        }
+
+        .video-record-info > span {
+            color: #A64B36;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .video-record-info h3 {
+            margin: 10px 0;
+            font-size: 22px;
+            color: #263B35;
+        }
+
+        .video-record-info p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .video-record-info small {
+            display: block;
+            margin-top: 15px;
+            color: #777;
+        }
+
+        .video-source-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #A64B36;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .video-source-link:hover {
+            text-decoration: underline;
+        }
+
+        .video-result-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 35px 0 25px;
+        }
+
+        .video-result-heading h2 {
+            font-size: 30px;
+        }
+
+        .video-toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .video-toolbar input,
+        .video-toolbar select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #d8d4ca;
+            border-radius: 8px;
+            background: #fff;
+            font: inherit;
+        }
+
+        .video-empty {
+            display: none;
+            padding: 35px 15px;
+            text-align: center;
+            color: #777;
+        }
+
+        @media (max-width: 750px) {
+            .video-record-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .video-toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .video-result-heading {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        <span class="logo-mark">B</span>
+        <span>BATIK <small>HERITAGE ARCHIVE</small></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+    </button>
+
+    <nav id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="collections.html">Collections</a>
+        <a href="archives.html" class="active">Archives</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+</header>
+
+<section class="page-hero"
+    style="background-image:linear-gradient(90deg,rgba(24,42,37,.94),rgba(24,42,37,.55)),url('images/making-batik-indonesia.jpg');">
+
+    <div class="page-hero-content">
+        <p class="section-label">DIGITAL ARCHIVE 03</p>
+        <h1>Video Archive</h1>
+        <p>Discover batik traditions through audiovisual materials.</p>
+    </div>
+</section>
+
+<section class="page-intro">
+    <div class="page-intro-content">
+        <p class="section-label">AUDIOVISUAL COLLECTION</p>
+        <h2>Watch the Art of Batik</h2>
+        <p>
+            Explore audiovisual materials documenting batik production,
+            traditional techniques, cultural practices and the knowledge
+            of batik artisans in Malaysia and Indonesia.
+        </p>
+    </div>
+</section>
+
+<section class="video-archive-section">
+
+    <div class="video-toolbar">
+        <input
+            type="text"
+            id="videoSearch"
+            placeholder="Search videos by title or keyword..."
+            aria-label="Search videos">
+
+        <select id="videoCountry" aria-label="Filter videos by country">
+            <option value="all">All Countries</option>
+            <option value="malaysia">Malaysia</option>
+            <option value="indonesia">Indonesia</option>
+        </select>
+    </div>
+
+    <div class="video-result-heading">
+        <h2>Video Collection</h2>
+        <p id="videoCount">5 videos available</p>
+    </div>
+
+    <div class="video-record-grid" id="videoGrid">
+
+        <!-- VIDEO 001 -->
+        <article class="video-record"
+            data-country="malaysia"
+            data-title="Making of Malaysian Batik"
+            data-keywords="malaysia jadi batek canting wax drawing dyeing">
+
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/gdD4JuJ4O7s"
+                    title="Making of Malaysian Batik - Jadi Batek"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-record-info">
+                <span>VIDEO · MALAYSIA</span>
+                <h3>Making of Malaysian Batik</h3>
+                <p>
+                    A visual introduction to the traditional process of
+                    producing Malaysian batik, including wax drawing
+                    and colouring techniques.
+                </p>
+                <a class="video-source-link"
+                    href="https://www.youtube.com/watch?v=gdD4JuJ4O7s"
+                    target="_blank" rel="noopener noreferrer">
+                    WATCH ON YOUTUBE ↗
+                </a>
+                <small>Archive ID: BHA-V001</small>
+            </div>
+        </article>
+
+        <!-- VIDEO 002 -->
+        <article class="video-record"
+            data-country="indonesia"
+            data-title="Indonesian Batik"
+            data-keywords="indonesia batik neg eriku production process">
+
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/j3C2r-mNj5g"
+                    title="Batik Negeriku - Indonesian Batik"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-record-info">
+                <span>VIDEO · INDONESIA</span>
+                <h3>Indonesian Batik</h3>
+                <p>
+                    Discover the traditional Indonesian batik-making
+                    process, the use of canting and the cultural
+                    importance of batik.
+                </p>
+                <a class="video-source-link"
+                    href="https://www.youtube.com/watch?v=j3C2r-mNj5g"
+                    target="_blank" rel="noopener noreferrer">
+                    WATCH ON YOUTUBE ↗
+                </a>
+                <small>Archive ID: BHA-V002</small>
+            </div>
+        </article>
+
+        <!-- VIDEO 003 -->
+        <article class="video-record"
+            data-country="indonesia"
+            data-title="Indonesian Batik UNESCO"
+            data-keywords="unesco intangible cultural heritage indonesia">
+
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/wylWYSHkzoQ"
+                    title="Indonesian Batik - UNESCO"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-record-info">
+                <span>VIDEO · INDONESIA · UNESCO</span>
+                <h3>Indonesian Batik - UNESCO</h3>
+                <p>
+                    An introduction to Indonesian batik and its
+                    recognition as an element of the Intangible
+                    Cultural Heritage of Humanity.
+                </p>
+                <a class="video-source-link"
+                    href="https://ich.unesco.org/en/video/01058"
+                    target="_blank" rel="noopener noreferrer">
+                    VIEW UNESCO RECORD ↗
+                </a>
+                <small>Archive ID: BHA-V003</small>
+            </div>
+        </article>
+
+        <!-- VIDEO 004 -->
+        <article class="video-record"
+            data-country="indonesia"
+            data-title="Indonesian Batik Passed on at School"
+            data-keywords="unesco school education students pekalongan wax canting">
+
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/N4C2hXXzuk8"
+                    title="Indonesian Batik Passed on at School"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-record-info">
+                <span>VIDEO · INDONESIA · UNESCO</span>
+                <h3>Indonesian Batik Passed on at School</h3>
+                <p>
+                    A documentary showing how batik knowledge and
+                    traditional skills are passed to younger
+                    generations through education.
+                </p>
+                <a class="video-source-link"
+                    href="https://www.youtube.com/watch?v=N4C2hXXzuk8"
+                    target="_blank" rel="noopener noreferrer">
+                    WATCH ON YOUTUBE ↗
+                </a>
+                <small>Archive ID: BHA-V004</small>
+            </div>
+        </article>
+
+        <!-- VIDEO 005 -->
+        <article class="video-record"
+            data-country="malaysia"
+            data-title="Malaysian Batik Class Experience"
+            data-keywords="malaysia jadi batek workshop class painting learning">
+
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube.com/embed/uEEVX5i6yU0"
+                    title="Malaysian Batik Class Experience"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="video-record-info">
+                <span>VIDEO · MALAYSIA</span>
+                <h3>Malaysian Batik Class Experience</h3>
+                <p>
+                    Experience a Malaysian batik workshop and learn
+                    the process of sketching, applying wax and
+                    colouring a batik design.
+                </p>
+                <a class="video-source-link"
+                    href="https://www.youtube.com/watch?v=uEEVX5i6yU0"
+                    target="_blank" rel="noopener noreferrer">
+                    WATCH ON YOUTUBE ↗
+                </a>
+                <small>Archive ID: BHA-V005</small>
+            </div>
+        </article>
+
+    </div>
+
+    <p class="video-empty" id="videoNoResults">
+        No videos found. Try another keyword or country.
+    </p>
+
+    <div class="collection-back">
+        <a href="archives.html" class="text-link">← BACK TO ARCHIVES</a>
+    </div>
+
+</section>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <span>
+            © <span id="year"></span> Batik Heritage Archive.
+            All rights reserved.
+        </span>
+        <a href="admin.html">Admin Dashboard</a>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    // MOBILE NAVIGATION
+    const toggle = document.getElementById("menuToggle");
+    const nav = document.getElementById("mainNav");
+
+    if (toggle && nav) {
+        toggle.addEventListener("click", function () {
+            const opened = nav.classList.toggle("active");
+
+            toggle.classList.toggle("open", opened);
+            toggle.setAttribute("aria-expanded", opened);
+        });
+
+        nav.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                nav.classList.remove("active");
+                toggle.classList.remove("open");
+                toggle.setAttribute("aria-expanded", "false");
+            });
+        });
+    }
+
+    // VIDEO SEARCH AND COUNTRY FILTER
+    const search = document.getElementById("videoSearch");
+    const country = document.getElementById("videoCountry");
+    const records = document.querySelectorAll(".video-record");
+    const countDisplay = document.getElementById("videoCount");
+    const noResults = document.getElementById("videoNoResults");
+
+    function filterVideos() {
+        let count = 0;
+        const keyword = search.value.toLowerCase().trim();
+        const selectedCountry = country.value;
+
+        records.forEach(function (record) {
+            const title = record.dataset.title.toLowerCase();
+            const keywords = record.dataset.keywords.toLowerCase();
+            const recordCountry = record.dataset.country;
+
+            const matchesSearch =
+                title.includes(keyword) || keywords.includes(keyword);
+
+            const matchesCountry =
+                selectedCountry === "all" ||
+                selectedCountry === recordCountry;
+
+            const show = matchesSearch && matchesCountry;
+
+            record.style.display = show ? "" : "none";
+
+            if (show) count++;
+        });
+
+        countDisplay.textContent =
+            count + (count === 1 ? " video found" : " videos found");
+
+        noResults.style.display = count === 0 ? "block" : "none";
+    }
+
+    search.addEventListener("input", filterVideos);
+    country.addEventListener("change", filterVideos);
+
+    // FOOTER YEAR
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+
+});
+</script>
+
+</body>
+</html>

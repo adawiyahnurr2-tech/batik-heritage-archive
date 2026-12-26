@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Textile Heritage | Batik Heritage Archive</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .textile-hero {
+            padding: 100px 8% 75px;
+            background: #263b35;
+            color: #f8f5ee;
+            text-align: center;
+        }
+
+        .textile-hero .eyebrow {
+            color: #c5a66a;
+            letter-spacing: 3px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .textile-hero h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(34px, 5vw, 56px);
+            margin: 18px 0;
+        }
+
+        .textile-hero p {
+            max-width: 760px;
+            margin: auto;
+            color: #e9ddc8;
+            line-height: 1.9;
+        }
+
+        .textile-section {
+            padding: 75px 8%;
+            background: #f8f5ee;
+        }
+
+        .textile-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .textile-heading span {
+            color: #a65d43;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .textile-heading h2 {
+            color: #263b35;
+            font-family: "Playfair Display", serif;
+            font-size: clamp(28px, 4vw, 40px);
+            margin: 12px 0;
+        }
+
+        .textile-heading p {
+            color: #77766c;
+        }
+
+        .textile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .textile-card {
+            background: #fff;
+            border: 1px solid #e9ddc8;
+            overflow: hidden;
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+
+        .textile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(38, 59, 53, .12);
+        }
+
+        .textile-image {
+            height: 310px;
+            overflow: hidden;
+            background: #e9ddc8;
+        }
+
+        .textile-image img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform .5s ease;
+        }
+
+        .textile-card:hover .textile-image img {
+            transform: scale(1.04);
+        }
+
+        .textile-content {
+            padding: 28px 30px 32px;
+        }
+
+        .textile-number {
+            color: #a65d43;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .textile-content h3 {
+            color: #263b35;
+            font-family: "Playfair Display", serif;
+            font-size: 25px;
+            margin: 12px 0;
+        }
+
+        .textile-content p {
+            color: #77766c;
+            line-height: 1.8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .textile-note {
+            max-width: 850px;
+            margin: 55px auto 0;
+            padding: 28px;
+            border-left: 3px solid #a65d43;
+            background: #eee7da;
+            color: #4c5148;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 700px) {
+            .textile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .textile-image {
+                height: 250px;
+            }
+
+            .textile-section {
+                padding: 55px 6%;
+            }
+
+            .textile-content {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <nav class="navbar">
+            <a href="index.html" class="logo">BATIK HERITAGE ARCHIVE</a>
+
+            <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="collections.html">Collections</a></li>
+                <li><a href="archives.html">Archives</a></li>
+                <li><a href="patterns-motifs.html">Patterns & Motifs</a></li>
+                <li><a href="tools-techniques.html">Tools & Techniques</a></li>
+                <li><a href="textile-heritage.html" class="active">Textile Heritage</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="textile-hero">
+            <span class="eyebrow">TEXTILE TRADITIONS</span>
+
+            <h1>Batik as a Living Textile Heritage</h1>
+
+            <p>
+                Batik is an important textile tradition across Southeast Asia.
+                It reflects the knowledge, creativity and cultural identity
+                of the communities that produce and preserve it.
+            </p>
+        </section>
+
+        <section class="textile-section">
+
+            <div class="textile-heading">
+                <span>TEXTILE HERITAGE</span>
+                <h2>Discover Batik Heritage</h2>
+                <p>
+                    Explore different textile traditions and their cultural backgrounds.
+                </p>
+            </div>
+
+            <div class="textile-grid">
+
+                <!-- TEXTILE 01 -->
+                <article class="textile-card">
+                    <div class="textile-image">
+                        <img
+                            src="images/kain-batik-tulis.jpg"
+                            alt="Traditional hand-drawn batik textile"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='images/batik-terengganu.jpg';"
+                        >
+                    </div>
+
+                    <div class="textile-content">
+                        <span class="textile-number">TEXTILE 01</span>
+                        <h3>Batik Tulis</h3>
+                        <p>
+                            Batik Tulis is a hand-drawn batik tradition in which
+                            artisans apply hot wax to fabric using a canting tool.
+                            Each piece carries distinctive handmade details.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- TEXTILE 02 -->
+                <article class="textile-card">
+                    <div class="textile-image">
+                        <img
+                            src="images/batik-malaysia.jpg"
+                            alt="Malaysian batik textile"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='images/malaysian-batik.jpg';"
+                        >
+                    </div>
+
+                    <div class="textile-content">
+                        <span class="textile-number">TEXTILE 02</span>
+                        <h3>Malaysian Batik</h3>
+                        <p>
+                            Malaysian batik is recognised for its colourful designs,
+                            floral influences and creative interpretations of local
+                            natural surroundings.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- TEXTILE 03 -->
+                <article class="textile-card">
+                    <div class="textile-image">
+                        <img
+                            src="images/batik-terengganu.jpg"
+                            alt="Terengganu batik textile tradition"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='images/kain-batik-tulis.jpg';"
+                        >
+                    </div>
+
+                    <div class="textile-content">
+                        <span class="textile-number">TEXTILE 03</span>
+                        <h3>Terengganu Textile Tradition</h3>
+                        <p>
+                            Terengganu has a strong textile heritage, including
+                            batik craftsmanship that contributes to the state's
+                            cultural identity and creative industries.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- TEXTILE 04 -->
+                <article class="textile-card">
+                    <div class="textile-image">
+                        <img
+                            src="images/batik-indonesia.jpg"
+                            alt="Indonesian traditional batik textile"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='images/batik-trusmi.jpg';"
+                        >
+                    </div>
+
+                    <div class="textile-content">
+                        <span class="textile-number">TEXTILE 04</span>
+                        <h3>Indonesian Batik</h3>
+                        <p>
+                            Indonesian batik represents diverse regional traditions,
+                            with distinctive motifs and techniques developed
+                            across different communities.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="textile-note">
+                <strong>Preserving Textile Heritage</strong>
+                <p>
+                    The documentation of traditional textiles helps preserve
+                    cultural knowledge, production techniques and the identity
+                    of communities for future generations.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Batik Heritage Archive. Preserving Traditional Textile Heritage.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener("click", function () {
+                navLinks.classList.toggle("active");
+
+                const isExpanded = navLinks.classList.contains("active");
+                menuToggle.setAttribute("aria-expanded", isExpanded);
+            });
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Batik Heritage Archive Administration Dashboard">
+    <title>Admin Dashboard | Batik Heritage Archive</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ADMIN PAGE TYPOGRAPHY AND RESPONSIVE IMPROVEMENTS */
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .sidebar {
+            min-width: 250px;
+        }
+
+        .admin-brand h2 {
+            font-size: 23px;
+        }
+
+        .admin-brand p,
+        .admin-profile small,
+        .sidebar-bottom small {
+            font-size: 12px;
+        }
+
+        .admin-profile strong {
+            font-size: 15px;
+        }
+
+        .nav-heading {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            font-size: 15px;
+            padding-top: 13px;
+            padding-bottom: 13px;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            letter-spacing: 1.2px;
+        }
+
+        .topbar h1 {
+            font-size: clamp(27px, 3vw, 36px);
+        }
+
+        .admin-status {
+            font-size: 13px;
+        }
+
+        .welcome-panel h2 {
+            font-size: clamp(25px, 3vw, 34px);
+        }
+
+        .welcome-panel p {
+            font-size: 15px;
+        }
+
+        .section-title h2 {
+            font-size: 27px;
+        }
+
+        .section-title p,
+        .content-panel > p {
+            font-size: 15px;
+        }
+
+        .stat-card {
+            padding: 25px;
+        }
+
+        .stat-card p {
+            font-size: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 34px;
+        }
+
+        .stat-card small {
+            font-size: 13px;
+        }
+
+        .panel-heading h3,
+        .quick-panel h3 {
+            font-size: 21px;
+        }
+
+        .panel-heading p {
+            font-size: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 15px 16px;
+        }
+
+        button {
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+        }
+
+        .primary-button,
+        .quick-panel button {
+            font-size: 14px;
+            font-weight: 700;
+            min-height: 44px;
+        }
+
+        .text-button {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            font-size: 14px;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .admin-footer {
+            font-size: 13px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 3px solid #b77b4b;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                min-width: 220px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                font-size: 15px;
+            }
+
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .main-content {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .topbar {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .topbar-right {
+                margin-top: 8px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-card h3 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                align-items: flex-start;
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .welcome-panel {
+                padding: 24px;
+            }
+
+            .welcome-panel h2 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="admin-brand">
+            <span class="brand-icon">✦</span>
+            <div>
+                <h2>Batik Heritage</h2>
+                <p>ARCHIVE MANAGEMENT</p>
+            </div>
+        </div>
+
+        <div class="admin-profile">
+            <div class="profile-icon">A</div>
+            <div>
+                <strong>Administrator</strong>
+                <small>System Admin</small>
+            </div>
+        </div>
+
+        <nav class="admin-nav">
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#archives" class="nav-link" data-section="archives">
+                <span>▤</span> Manage Archives
+            </a>
+
+            <a href="#sources" class="nav-link" data-section="sources">
+                <span>◎</span> Website Sources
+            </a>
+
+            <a href="#collections" class="nav-link" data-section="collections">
+                <span>▣</span> Collections
+            </a>
+
+            <a href="#categories" class="nav-link" data-section="categories">
+                <span>◇</span> Categories
+            </a>
+
+            <p class="nav-heading">SYSTEM</p>
+
+            <a href="index.html" class="nav-link">
+                <span>↗</span> View Public Website
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Batik Heritage Archive</p>
+            <small>Admin Management Panel</small>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">
+                    ADMINISTRATION /
+                    <span id="breadcrumbName">DASHBOARD</span>
+                </p>
+                <h1 id="pageTitle">Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="admin-status">● Admin Access</span>
+                <div class="top-avatar">A</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="admin-section active" id="dashboard">
+
+            <div class="welcome-panel">
+                <div>
+                    <p class="welcome-label">BATIK HERITAGE ARCHIVE</p>
+                    <h2>Welcome Back, Administrator</h2>
+                    <p>
+                        Manage and preserve traditional batik heritage
+                        resources in one place.
+                    </p>
+                </div>
+                <div class="welcome-decoration">✦</div>
+            </div>
+
+            <div class="section-title">
+                <div>
+                    <h2>Archive Overview</h2>
+                    <p>A summary of the archive repository.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <p>Total Archives</p>
+                    <h3 id="totalArchives">0</h3>
+                    <small>All archive records</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▧</div>
+                    <p>Image Records</p>
+                    <h3 id="totalImages">0</h3>
+                    <small>Archived images</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▤</div>
+                    <p>Documents</p>
+                    <h3 id="totalDocuments">0</h3>
+                    <small>PDF and documents</small>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">▷</div>
+                    <p>Video Records</p>
+                    <h3 id="totalVideos">0</h3>
+                    <small>Video resources</small>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="content-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Recent Archive Records</h3>
+                            <p>Recently managed resources</p>
+                        </div>
+
+                        <button class="text-button" onclick="showSection('archives')">
+                            View All →
+                        </button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Country</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="recentRecords">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        No archive records available yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+                <div class="content-panel quick-panel">
+                    <h3>Quick Management</h3>
+                    <p>Manage your archive repository.</p>
+
+                    <button onclick="showSection('archives')">
+                        + Manage Archive Records
+                    </button>
+
+                    <button onclick="showSection('sources')">
+                        + Manage Website Sources
+                    </button>
+
+                    <button onclick="showSection('collections')">
+                        + Manage Collections
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MANAGE ARCHIVES -->
+        <section class="admin-section" id="archives">
+
+            <div class="section-title">
+                <div>
+                    <h2>Manage Archive Records</h2>
+                    <p>Add, edit, view and delete archived resources.</p>
+                </div>
+
+                <button class="primary-button" onclick="openArchiveForm()">
+                    + Add New Record
+                </button>
+            </div>
+
+            <div class="content-panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Archive ID</th>
+                                <th>Title</th>
+                                <th>Type</th>
+                                <th>Country</th>
+                                <th>Category</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="archiveTable">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    No archive records available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- WEBSITE SOURCES -->
+        <section class="admin-section" id="sources">
+
+            <div class="section-title">
+                <div>
+                    <h2>Manage Website Sources</h2>
+                    <p>Manage websites selected for the web archiving project.</p>
+                </div>
+
+                <button class="primary-button" onclick="openSourceForm()">
+                    + Add Website Source
+                </button>
+            </div>
+
+            <div class="content-panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Website Name</th>
+                                <th>URL</th>
+                                <th>Country</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="sourceTable">
+                            <tr>
+                                <td colspan="4" class="empty-state">
+                                    No website sources available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- COLLECTIONS -->
+        <section class="admin-section" id="collections">
+
+            <div class="section-title">
+                <div>
+                    <h2>Manage Collections</h2>
+                    <p>Organise the main batik heritage collections.</p>
+                </div>
+
+                <button class="primary-button" onclick="openCollectionForm()">
+                    + Add Collection
+                </button>
+            </div>
+
+            <div class="content-panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Collection Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="collectionTable">
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    No collections available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="admin-section" id="categories">
+
+            <div class="section-title">
+                <div>
+                    <h2>Manage Categories</h2>
+                    <p>Organise archive categories and batik subjects.</p>
+                </div>
+
+                <button class="primary-button" onclick="openCategoryForm()">
+                    + Add Category
+                </button>
+            </div>
+
+            <div class="content-panel">
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="categoryTable">
+                            <tr>
+                                <td colspan="3" class="empty-state">
+                                    No categories available.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <footer class="admin-footer">
+            <p>
+                © <span id="adminYear"></span>
+                Batik Heritage Archive. Administration Panel.
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+<script>
+const adminYear = document.getElementById("adminYear");
+
+if (adminYear) {
+    adminYear.textContent = new Date().getFullYear();
+}
+</script>
+
+</body>
+</html>

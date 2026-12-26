@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patterns & Motifs | Batik Heritage Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+body{font-size:17px;line-height:1.8}
+.page-hero-content h1{font-size:clamp(40px,5vw,64px)}
+.page-intro-content h2,.section-heading h2{font-size:clamp(30px,3.5vw,42px)}
+.page-intro-content>p:not(.section-label),.section-heading>p:not(.section-label){font-size:17px}
+.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.collection-card{overflow:hidden;border-radius:12px}
+.collection-image{height:270px;overflow:hidden}
+.collection-image img{width:100%;height:100%;object-fit:cover;display:block}
+.collection-info{padding:25px}
+.collection-info h3{font-size:24px}
+.collection-info>p:not(.section-label){font-size:16px}
+@media(max-width:650px){.collection-grid{grid-template-columns:1fr}.collection-image{height:230px}}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+<a href="index.html" class="logo"><span class="logo-mark">B</span><span>BATIK <small>HERITAGE ARCHIVE</small></span></a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="mainNav">
+<a href="index.html">Home</a><a href="collections.html" class="active">Collections</a><a href="archives.html">Archives</a><a href="admin.html">Admin</a>
+</nav>
+</header>
+
+<section class="page-hero" style="background-image:linear-gradient(90deg,rgba(24,42,37,.94),rgba(24,42,37,.55)),url('images/batik-mega-mendung.jpg')">
+<div class="page-hero-content">
+<p class="section-label">COLLECTION 01</p>
+<h1>Patterns & Motifs</h1>
+<p>Discover the beauty, symbolism and artistic meaning of traditional batik patterns.</p>
+</div>
+</section>
+
+<section class="page-intro">
+<div class="page-intro-content">
+<p class="section-label">BATIK DESIGN HERITAGE</p>
+<h2>The Stories Behind Batik Patterns</h2>
+<p>Batik patterns reflect cultural identity, artistic expression and traditional knowledge. Different motifs are inspired by nature, architecture, local traditions and everyday life.</p>
+</div>
+</section>
+
+<section class="collections-section">
+<div class="section-heading">
+<p class="section-label">EXPLORE THE MOTIFS</p>
+<h2>Traditional Batik Designs</h2>
+<p>Discover selected patterns and their cultural backgrounds.</p>
+</div>
+
+<div class="collection-grid">
+
+<article class="collection-card">
+<div class="collection-image"><img src="images/batik-mega-mendung.jpg" alt="Mega Mendung batik motif"></div>
+<div class="collection-info">
+<p class="section-label">MOTIF 01</p>
+<h3>Mega Mendung</h3>
+<p>Mega Mendung is a well-known cloud-inspired motif associated with Cirebon, Indonesia. Its layered cloud shapes create a distinctive visual pattern.</p>
+</div>
+</article>
+
+<article class="collection-card">
+<div class="collection-image"><img src="images/batik-trusmi.jpg" alt="Batik Trusmi design"></div>
+<div class="collection-info">
+<p class="section-label">MOTIF 02</p>
+<h3>Batik Trusmi</h3>
+<p>Batik Trusmi represents the batik-making tradition of the Trusmi area in Cirebon, known for its varied motifs and skilled craftsmanship.</p>
+</div>
+</article>
+
+<article class="collection-card">
+<div class="collection-image"><img src="images/malaysian-batik.jpg" alt="Malaysian floral batik motif"></div>
+<div class="collection-info">
+<p class="section-label">MOTIF 03</p>
+<h3>Malaysian Floral Motifs</h3>
+<p>Malaysian batik frequently features floral and plant-inspired designs, reflecting the country's rich natural environment.</p>
+</div>
+</article>
+
+<article class="collection-card">
+<div class="collection-image"><img src="images/batik-terengganu.jpg" alt="Traditional Terengganu batik"></div>
+<div class="collection-info">
+<p class="section-label">MOTIF 04</p>
+<h3>Terengganu Batik</h3>
+<p>Terengganu batik is recognised for its colourful compositions and motifs inspired by flowers, leaves and local surroundings.</p>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="closing-section">
+<p class="section-label">CONTINUE EXPLORING</p>
+<h2>Discover More Batik Collections</h2>
+<p>Explore the tools, techniques and textile heritage of traditional batik.</p>
+<a href="collections.html" class="btn-primary">BACK TO COLLECTIONS</a>
+</section>
+
+<footer class="footer">
+<div class="footer-main">
+<div class="footer-brand"><a href="index.html" class="logo"><span class="logo-mark">B</span><span>BATIK <small>HERITAGE ARCHIVE</small></span></a><p>A digital platform dedicated to documenting, preserving and showcasing traditional batik heritage.</p></div>
+<div class="footer-links"><h4>Explore</h4><a href="index.html">Home</a><a href="collections.html">Collections</a><a href="archives.html">Archives</a></div>
+<div class="footer-links"><h4>Collections</h4><a href="patterns-motifs.html">Patterns & Motifs</a><a href="tools-techniques.html">Tools & Techniques</a><a href="textile-heritage.html">Textile Heritage</a></div>
+<div class="footer-links"><h4>Management</h4><a href="admin.html">Admin Dashboard</a></div>
+</div>
+<div class="footer-bottom"><span>© <span id="year"></span> Batik Heritage Archive. All rights reserved.</span><a href="index.html">Back to Home ↑</a></div>
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+const toggle=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");
+if(toggle&&nav){toggle.addEventListener("click",()=>{const opened=nav.classList.toggle("active");toggle.classList.toggle("open",opened);toggle.setAttribute("aria-expanded",opened)});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("active");toggle.classList.remove("open");toggle.setAttribute("aria-expanded","false")}))}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
